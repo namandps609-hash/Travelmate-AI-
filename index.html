@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f8f5" />
+  <meta name="description" content="TravelMate AI — plan smarter journeys across Asia." />
+  <title>TravelMate AI — Your next journey starts here</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-page="home">
+        <span class="brand-mark">✦</span><span>travelmate<span class="brand-ai">.ai</span></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-page="home"><span>⌂</span> Home</button>
+        <button class="nav-item" data-page="planner"><span>✧</span> Plan a trip</button>
+        <button class="nav-item" data-page="explore"><span>◎</span> Explore Asia</button>
+        <button class="nav-item" data-page="route"><span>⌁</span> Route planner</button>
+        <button class="nav-item" data-page="trips"><span>▤</span> My trips</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="pro-card">
+          <div class="pro-icon">✦</div>
+          <strong>Your next story<br/>starts somewhere.</strong>
+          <span>Make every journey count.</span>
+          <button class="text-button" data-page="planner">Plan a journey <b>↗</b></button>
+        </div>
+        <button class="nav-item settings-button" data-page="settings"><span>⚙</span> Settings & integrations</button>
+        <div class="profile-mini"><div class="avatar">T</div><div><b>Traveller</b><small>Personal workspace</small></div><span class="dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-brand" data-page="home"><span class="brand-mark">✦</span> travelmate<span class="brand-ai">.ai</span></button>
+        <div class="crumb"><span>Workspace</span><i>/</i><b id="pageCrumb">Home</b></div>
+        <div class="top-actions">
+          <button class="icon-button" title="Notifications" aria-label="Notifications">♧</button>
+          <button class="top-avatar" title="Profile">T</button>
+        </div>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="welcome-row">
+          <div><div class="eyebrow"><span class="live-dot"></span> YOUR PERSONAL TRAVEL SPACE</div><h1>Where to <em>next?</em></h1><p class="muted">A little curiosity can take you a long way.</p></div>
+          <button class="primary-btn" data-page="planner"><span>＋</span> Plan a new trip</button>
+        </div>
+        <div class="hero-panel">
+          <div class="hero-copy"><span class="hero-kicker">YOUR NEXT ADVENTURE AWAITS</span><h2>Find your kind<br/>of <i>somewhere.</i></h2><p>From quiet mountain towns to electric city streets, let’s make your next journey one to remember.</p><button class="hero-btn" data-page="explore">Explore destinations <span>↗</span></button></div>
+          <div class="hero-photo"><div class="hero-photo-caption"><span>01 / ASIA EDITION</span><b>Places that stay with you.</b></div></div>
+          <div class="hero-orbit">✦</div>
+        </div>
+        <div class="quick-grid">
+          <button class="quick-card" data-page="planner"><span class="quick-icon peach">✧</span><span><b>Build an itinerary</b><small>Day-by-day, made for you</small></span><i>↗</i></button>
+          <button class="quick-card" data-page="route"><span class="quick-icon mint">⌁</span><span><b>Map a route</b><small>Distance, time & stops</small></span><i>↗</i></button>
+          <button class="quick-card" data-page="budget"><span class="quick-icon lilac">◈</span><span><b>Plan your budget</b><small>Know where it goes</small></span><i>↗</i></button>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">A FEW PLACES TO FALL FOR</span><h2>Trending in Asia</h2></div><button class="link-btn" data-page="explore">Explore all destinations ↗</button></div>
+        <div class="destination-grid" id="homeDestinations"></div>
+        <div class="section-heading trips-heading"><div><span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span><h2>Your journeys</h2></div><button class="link-btn" data-page="trips">View all trips ↗</button></div>
+        <div id="homeTrips" class="home-trips"></div>
+      </section>
+
+      <section class="page" id="page-planner">
+        <div class="page-intro"><div><span class="eyebrow">MAKE IT A JOURNEY</span><h1>Plan your <em>trip.</em></h1><p class="muted">Tell us the essentials. We’ll shape the details around you.</p></div><span class="step-pill">✦ TRIP BUILDER</span></div>
+        <div class="planner-layout">
+          <div class="panel planner-form-panel">
+            <div class="panel-title"><div><span class="number-chip">01</span><h3>The essentials</h3></div><span class="muted tiny">You can edit this later</span></div>
+            <form id="tripForm">
+              <label>Where are you going?<input id="tripDestination" list="destinationOptions" placeholder="Try Kyoto, Japan" required/><datalist id="destinationOptions"></datalist></label>
+              <div class="two-fields"><label>Starting city<input id="tripStart" placeholder="e.g. Muzaffarpur" value="Muzaffarpur" required/></label><label>Ending city<input id="tripEnd" placeholder="e.g. Kathmandu" required/></label></div>
+              <div class="two-fields"><label>Departure date<input id="tripStartDate" type="date" required/></label><label>Return date<input id="tripEndDate" type="date" required/></label></div>
+              <div class="two-fields"><label>How are you travelling?<select id="tripTransport"><option>Car</option><option>Motorcycle</option><option>Bus</option><option>Train</option><option>Flight</option><option>Multiple modes</option><option>Bicycle</option><option>Walking</option></select></label><label>Travellers<input id="tripPeople" type="number" min="1" max="30" value="2"/></label></div>
+              <label>Travel style</label><div class="choice-row" id="styleChoices"><button type="button" class="choice selected" data-style="Balanced">Balanced</button><button type="button" class="choice" data-style="Adventure">Adventure</button><button type="button" class="choice" data-style="Relaxed">Relaxed</button><button type="button" class="choice" data-style="Culture">Culture</button></div>
+              <div class="two-fields"><label>Budget (optional)<div class="input-with-prefix"><span>₹</span><input id="tripBudget" type="number" min="0" placeholder="e.g. 25000"/></div></label><label>Budget type<select id="budgetType"><option>Per person</option><option>Total for group</option></select></label></div>
+              <label>Anything else we should know? <span class="optional">OPTIONAL</span><textarea id="tripNotes" rows="3" placeholder="Food preferences, must-see places, pace, accessibility needs…"></textarea></label>
+              <button class="primary-btn full-btn" type="submit">Create my itinerary <span>→</span></button>
+            </form>
+          </div>
+          <aside class="planner-aside"><div class="aside-image"></div><div class="aside-note"><span class="sparkle">✦</span><h3>Good trips leave<br/>room for <em>surprise.</em></h3><p>Your plan is a starting point, not a set of rules. Change it whenever inspiration strikes.</p></div><div class="mini-tip"><b>✧ A useful tip</b><p>Keep your first and last days lighter. Travel days rarely go exactly to plan.</p></div></aside>
+        </div>
+        <div id="generatedItinerary" class="generated-wrap"></div>
+      </section>
+
+      <section class="page" id="page-explore">
+        <div class="page-intro"><div><span class="eyebrow">THE BIG, BEAUTIFUL CONTINENT</span><h1>Explore <em>Asia.</em></h1><p class="muted">Find your next favourite place, one discovery at a time.</p></div><span class="step-pill">✦ DESTINATION GUIDE</span></div>
+        <div class="explore-hero"><div><span class="hero-kicker">48 COUNTRIES & TERRITORIES · ENDLESS STORIES</span><h2>Somewhere new<br/>is calling.</h2><p>Search a city, browse a region, or follow your curiosity.</p></div><div class="explore-hero-photo"></div></div>
+        <div class="explore-controls"><div class="search-box"><span>⌕</span><input id="exploreSearch" placeholder="Search destinations, cities or countries…"/></div><select id="regionFilter"><option value="All">All regions</option><option>South Asia</option><option>East Asia</option><option>Southeast Asia</option><option>Central Asia</option><option>West Asia</option></select><select id="typeFilter"><option value="All">All experiences</option><option>Culture</option><option>Nature</option><option>Beach</option><option>City</option><option>Adventure</option></select></div>
+        <div class="explore-count"><b id="exploreCount">0 destinations</b><span>Curated starting points · Search for more places anytime</span></div>
+        <div class="destination-grid explore-grid" id="exploreGrid"></div>
+      </section>
+
+      <section class="page" id="page-route">
+        <div class="page-intro"><div><span class="eyebrow">THE WAY THERE IS PART OF IT</span><h1>Route <em>planner.</em></h1><p class="muted">Connect the dots. Find the route that fits your journey.</p></div><span class="step-pill">⌁ MAP YOUR WAY</span></div>
+        <div class="route-layout">
+          <div class="panel route-panel"><div class="panel-title"><div><span class="number-chip">⌁</span><h3>Your route</h3></div><span class="map-live">● ROUTE SEARCH</span></div>
+            <form id="routeForm"><label>Starting point<div class="location-input"><span class="pin green">●</span><input id="routeFrom" value="Muzaffarpur, Bihar, India" required/></div></label><label>Destination<div class="location-input"><span class="pin orange">●</span><input id="routeTo" placeholder="Kathmandu, Nepal" required/></div></label><button type="button" class="swap-btn" id="swapRoute" title="Swap locations">↕</button>
+              <label>Travel mode<select id="routeMode"><option value="driving">Driving</option><option value="cycling">Cycling</option><option value="walking">Walking</option></select></label>
+              <button class="primary-btn full-btn" type="submit">Find my route <span>→</span></button>
+            </form>
+            <div id="routeResult" class="route-result"><div class="route-empty-icon">⌁</div><b>Your route will appear here</b><p>Enter two places to look up a route and open it in Google Maps.</p></div>
+          </div>
+          <div class="map-panel"><div class="map-top"><span>ROUTE PREVIEW</span><span class="map-legend"><i></i> Map data</span></div><div id="mapFrame" class="map-placeholder"><div class="map-decoration">✦</div><div class="map-center"><span class="map-pin-large">⌖</span><b>Your journey, mapped.</b><small>Search a route to see its map preview.</small></div></div><div class="map-bottom"><span>Map preview by OpenStreetMap</span><button id="openGoogleMaps" class="link-btn" disabled>Open in Google Maps ↗</button></div></div>
+        </div>
+        <p class="disclaimer">Route estimates depend on provider coverage and conditions. Cross-border travel, permits and transport availability must be checked with official sources.</p>
+      </section>
+
+      <section class="page" id="page-trips">
+        <div class="page-intro"><div><span class="eyebrow">YOUR TRAVEL JOURNAL</span><h1>My <em>trips.</em></h1><p class="muted">Every plan is a possibility. Keep them all in one place.</p></div><button class="primary-btn" data-page="planner">＋ New trip</button></div>
+        <div class="trip-tabs"><button class="trip-tab active" data-trip-filter="All">All trips</button><button class="trip-tab" data-trip-filter="Upcoming">Upcoming</button><button class="trip-tab" data-trip-filter="Past">Past</button></div>
+        <div id="tripsGrid" class="saved-trips-grid"></div>
+      </section>
+
+      <section class="page" id="page-budget">
+        <div class="page-intro"><div><span class="eyebrow">MAKE EVERY RUPEE COUNT</span><h1>Budget <em>planner.</em></h1><p class="muted">A clearer picture of what your adventure might cost.</p></div><span class="step-pill">◈ SMART SPENDING</span></div>
+        <div class="budget-layout"><div class="panel budget-input-panel"><div class="panel-title"><div><span class="number-chip">₹</span><h3>Build your estimate</h3></div></div>
+          <label>Trip name<input id="budgetTripName" value="My Asia adventure"/></label><div class="two-fields"><label>Number of days<input id="budgetDays" type="number" min="1" value="5"/></label><label>Travellers<input id="budgetTravellers" type="number" min="1" value="2"/></label></div>
+          <div class="budget-fields" id="budgetFields"></div><label>Currency<select id="budgetCurrency"><option value="INR">INR · ₹ Indian Rupee</option><option value="USD">USD · $ US Dollar</option><option value="JPY">JPY · ¥ Japanese Yen</option><option value="THB">THB · ฿ Thai Baht</option><option value="NPR">NPR · रू Nepalese Rupee</option><option value="SGD">SGD · S$ Singapore Dollar</option></select></label>
+          <button class="primary-btn full-btn" id="calculateBudget">Update budget <span>→</span></button>
+        </div>
+        <div class="budget-summary"><div class="budget-total-card"><span class="eyebrow">ESTIMATED TRIP TOTAL</span><div class="budget-total" id="budgetTotal">₹ 0</div><p id="budgetPerPerson">₹0 per traveller</p><div class="budget-bar" id="budgetBar"></div><div class="budget-legend"><span><i></i> Your estimate</span><span><i></i> Flexible costs</span></div></div><div class="panel breakdown-panel"><div class="panel-title"><h3>Where it goes</h3><span class="muted tiny">Your cost breakdown</span></div><div id="budgetBreakdown"></div></div></div></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-intro"><div><span class="eyebrow">MAKE IT YOURS</span><h1>Settings & <em>connections.</em></h1><p class="muted">Connect services when you’re ready to use live data.</p></div></div>
+        <div class="settings-grid"><div class="panel"><div class="panel-title"><h3>Map services</h3><span class="status-pill">External links active</span></div><p class="muted">The app can open Google Maps for directions. The route preview uses public OpenStreetMap-based services where available.</p><label>Google Maps API key <span class="optional">OPTIONAL</span><input id="googleKey" type="password" placeholder="Add key for a custom Google Maps integration"/></label><button class="secondary-btn" id="saveGoogleKey">Save locally</button></div>
+          <div class="panel"><div class="panel-title"><h3>AI assistant connection</h3><span class="status-pill amber">Needs backend</span></div><p class="muted">A real AI assistant requires a secure server endpoint. Never put a private AI API key in browser code.</p><label>Backend AI endpoint <span class="optional">OPTIONAL</span><input id="aiEndpoint" placeholder="https://your-server.example.com/api/chat"/></label><button class="secondary-btn" id="saveAiEndpoint">Save endpoint</button><p class="tiny muted" id="settingsStatus"></p></div>
+          <div class="panel"><div class="panel-title"><h3>Appearance</h3></div><p class="muted">TravelMate currently uses its signature premium light theme.</p><div class="theme-preview"><span class="theme-swatch"></span><b>Warm ivory · Forest green · Soft coral</b><span class="tiny muted">Premium light</span></div></div>
+          <div class="panel"><div class="panel-title"><h3>Your data</h3></div><p class="muted">Trips and preferences are stored locally in this browser on this device.</p><button class="secondary-btn" id="exportData">Export my trip data</button><button class="danger-btn" id="clearData">Clear local trip data</button></div>
+        </div>
+      </section>
+      <footer class="footer"><span>✦ travelmate.ai</span><span>Made for the journeys ahead.</span><span>Asia edition · 2026</span></footer>
+    </main>
+  </div>
+
+  <nav class="mobile-nav">
+    <button class="active" data-page="home"><span>⌂</span><small>Home</small></button><button data-page="planner"><span>✧</span><small>Plan</small></button><button data-page="explore"><span>◎</span><small>Explore</small></button><button data-page="route"><span>⌁</span><small>Route</small></button><button data-page="trips"><span>▤</span><small>Trips</small></button>
+  </nav>
+
+  <button class="ai-fab" id="aiFab" aria-label="Open travel assistant">✦ <span>Ask Travel AI</span></button>
+  <div class="chat-drawer" id="chatDrawer" aria-hidden="true"><div class="chat-head"><div><span class="chat-spark">✦</span><b>TravelMate assistant</b><small>Your travel sidekick</small></div><button id="closeChat">×</button></div><div class="chat-messages" id="chatMessages"><div class="assistant-message">Hi there! ✨ I can help you explore destinations, shape an itinerary, think through a budget, or map out a route. What are you dreaming up?</div></div><div class="chat-suggestions"><button data-prompt="Suggest a 5-day trip in Asia">5-day trip ideas</button><button data-prompt="How can I plan a budget trip?">Budget tips</button></div><form id="chatForm" class="chat-input"><input id="chatInput" placeholder="Ask about your next journey…"/><button>↑</button></form><div class="chat-foot">Travel suggestions are informational. Verify live prices and entry requirements.</div></div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
